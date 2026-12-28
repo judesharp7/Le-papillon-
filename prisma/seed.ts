@@ -18,6 +18,9 @@ async function main() {
       description: p.desc,
       category: toEnum(p.category) as any,
       price: p.price,
+      // Approximate cost of goods (58% of retail) so gross profit is meaningful;
+      // replace with your real supplier cost per piece at any time.
+      costPrice: Math.round(p.price * 0.58),
       oldPrice: p.oldPrice,
       badge: p.badge,
       imageUrl: p.image,

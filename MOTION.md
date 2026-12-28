@@ -110,7 +110,8 @@ Every effect respects `prefers-reduced-motion: reduce`:
 - [x] Animated occasion / culture / fabric / category filters.
 - [x] 3-step Made to Measure modal routing summary to WhatsApp with `LP-XXXX-XXXX` reference.
 - [x] Prisma schema extended + `prisma/seed.ts` for Nigerian catalogue.
-- [x] `/admin` with category/occasion management, Collections scene ordering, count-up stats.
+- [x] `/admin` private owner-only analytics (server-verified email + phone + password),
+      traffic, products bought, revenue/COGS/gross profit, plus a signed-in Curation tab.
 - [x] Elegant butterfly loading schema replacing the butterfly emoji.
 - [x] `npm run build` passes with zero TypeScript errors.
 - [x] Pushed to `main` → Vercel production auto-deploy verified.
@@ -118,7 +119,9 @@ Every effect respects `prefers-reduced-motion: reduce`:
 ## Database & environment note
 
 `prisma/schema.prisma` was extended with the 11 heritage `Category` values plus `Occasion`,
-`SizeSystem`, and the new `Product` fields. No migration has been applied to a live database;
-run `npm run db:push && npm run db:seed` when `DATABASE_URL` is configured. API routes
-(`/api/products`, `/api/orders`, `/api/auth`) still require `DATABASE_URL`, `NEXTAUTH_SECRET`,
-and Stripe/Google keys on Vercel; the storefront itself does not.
+`SizeSystem`, `Product.costPrice` and `PageView` for traffic tracking. No migration has been
+applied to a live database; run `npm run db:push && npm run db:seed` when `DATABASE_URL` is
+configured. See `ADMIN_SETUP.md` for owner login env vars (`ADMIN_EMAIL`, `ADMIN_PHONE`,
+`ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`). API routes (`/api/products`, `/api/orders`,
+`/api/auth`) still require `DATABASE_URL`, `NEXTAUTH_SECRET`, and Stripe/Google keys on Vercel;
+the storefront itself does not.

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { MotionProvider } from '@/components/motion/MotionProvider'
 import { PageTransition } from '@/components/motion/PageTransition'
+import { TrafficBeacon } from '@/components/layout/TrafficBeacon'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://le-papillion-ng.vercel.app'),
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PageTransition>{children}</PageTransition>
         </MotionProvider>
         <div className="lp-grain" aria-hidden />
+        <TrafficBeacon />
       </body>
     </html>
   )

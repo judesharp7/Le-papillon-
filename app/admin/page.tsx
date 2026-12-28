@@ -1,13 +1,12 @@
-'use client'
+import { getAdminSession, isAdminConfigured } from '@/lib/admin-auth'
+import { AdminLogin } from '@/components/admin/AdminLogin'
+import { OwnerDashboard } from '@/components/admin/OwnerDashboard'
 
-import dynamic from 'next/dynamic'
-import { ButterflyLoader } from '@/components/layout/ButterflyLoader'
-
-const AdminDashboard = dynamic(() => import('@/components/admin/AdminDashboard'), {
-  ssr: false,
-  loading: () => <ButterflyLoader />,
-})
+export const dynamic = 'force-dynamic'
 
 export default function AdminPage() {
-  return <AdminDashboard />
+  if (!getAdminSession()) {
+    return <AdminLogin configured={isAdminConfigured()} />
+  }
+  return <OwnerDashboard email={process.env.ADMIN_EMAIL} />
 }

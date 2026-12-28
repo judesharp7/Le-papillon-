@@ -61,6 +61,7 @@ model Product {
   description     String      @db.Text
   category        Category
   price           Float
+  costPrice       Float?
   oldPrice        Float?
   badge           String?
   imageUrl        String
@@ -146,6 +147,18 @@ model Address {
   isDefault Boolean @default(false)
   user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   orders    Order[]
+}
+
+model PageView {
+  id        String   @id @default(cuid())
+  path      String
+  visitorId String
+  referrer  String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([visitorId, createdAt])
 }
 
 enum Role {
