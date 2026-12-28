@@ -1,48 +1,248 @@
+/* ── Le Papillon design tokens (dark-mode-first) ─────────────────────────── */
+:root {
+  --bg-start: #181a20;
+  --bg-end: #23243a;
+  --bg-surface: rgba(24, 26, 32, 0.72);
+  --violet: #6c63ff;
+  --cyan: #48c6ef;
+  --pink: #ff6b9d;
+  --text: #e0e6ff;
+  --text-muted: #9ba8d4;
+  --text-subtle: #6b7db3;
+  --hairline: linear-gradient(90deg, rgba(108, 99, 255, 0.75), rgba(108, 99, 255, 0) 85%);
+  --glass-inner: rgba(255, 255, 255, 0.06);
+  --glass-blur: blur(20px) saturate(140%);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --micro: 180ms var(--ease-out-expo);
+  color-scheme: dark;
+}
+
+/* Light "editorial" theme — same violet/cyan tokens, paper surface */
+:root[data-theme='editorial'] {
+  --bg-start: #f7f6f2;
+  --bg-end: #eae8f2;
+  --bg-surface: rgba(255, 255, 255, 0.72);
+  --text: #1d1e2b;
+  --text-muted: #4b5072;
+  --text-subtle: #6b7092;
+  --hairline: linear-gradient(90deg, rgba(108, 99, 255, 0.55), rgba(108, 99, 255, 0) 85%);
+  --glass-inner: rgba(255, 255, 255, 0.65);
+  color-scheme: light;
+}
+
 * { box-sizing: border-box; }
 
-body {
+html, body {
   margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  background-attachment: fixed;
+  color: var(--text);
   font-family: 'DM Sans', system-ui, sans-serif;
-  background: linear-gradient(135deg, #0d0e1a 0%, #13152a 50%, #0d1020 100%);
-  min-height: 100vh;
-  color: #e0e6ff;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
-:root {
-  --brand-violet: #6c63ff;
-  --brand-cyan: #48c6ef;
-  --brand-pink: #ff6b9d;
-  --brand-dark: #0d0e1a;
-  --brand-card: #12131f;
+/* Typography: oversized display headings, tight tracking, generous body */
+.lp-display {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3rem, 8vw, 9rem);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-weight: 700;
+  margin: 0;
 }
 
-@keyframes flutter {
-  0% { transform: rotate(-10deg) scale(1); }
-  100% { transform: rotate(10deg) scale(1.08); }
+.lp-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(30px); }
+.lp-gradient-text {
+  background: linear-gradient(90deg, #6c63ff, #48c6ef 55%, #ff6b9d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle SVG noise grain at 4% opacity over the background */
+.lp-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Hairline gradient divider between sections */
+.lp-hairline {
+  height: 1px;
+  width: 100%;
+  background: var(--hairline);
+  border: 0;
+  margin: 0;
+}
+
+/* Layered glass cards: outer 1px gradient, inner 1px white at 6% */
+.lp-glass {
+  position: relative;
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--bg-surface), var(--bg-surface)),
+    linear-gradient(135deg, rgba(108, 99, 255, 0.55), rgba(72, 198, 239, 0.25), rgba(255, 107, 157, 0.25));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: inset 0 0 0 1px var(--glass-inner);
+}
+
+/* 180ms ease-out-expo micro-interactions on every interactive element */
+.lp-micro,
+button,
+a,
+input,
+select,
+textarea {
+  transition: transform var(--micro), opacity var(--micro), color var(--micro),
+    background-color var(--micro), border-color var(--micro), box-shadow var(--micro);
+}
+
+button:hover,
+a:hover {
+  opacity: 0.92;
+}
+
+.lp-chip {
+  border: 1px solid rgba(108, 99, 255, 0.25);
+  border-radius: 24px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  background: rgba(24, 26, 32, 0.45);
+  white-space: nowrap;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  position: relative;
+}
+
+.lp-chip[data-active='true'] {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(90deg, #6c63ff, #48c6ef);
+}
+
+.lp-chip::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6c63ff, #48c6ef);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform var(--micro), opacity var(--micro);
+}
+
+.lp-chip[data-active='true']::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Elegant butterfly loading animations */
+.bp-loader-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.28;
+  animation: bp-float 6s ease-in-out infinite alternate;
+}
+.bp-loader-orb-a { width: 260px; height: 260px; background: #6c63ff; top: 18%; left: 26%; }
+.bp-loader-orb-b { width: 220px; height: 220px; background: #48c6ef; bottom: 18%; right: 24%; animation-delay: -2s; }
+.bp-loader-orb-c { width: 160px; height: 160px; background: #ff6b9d; top: 42%; left: 56%; animation-delay: -4s; }
+
+.bp-loader-mark { animation: bp-breathe 2.4s ease-in-out infinite; }
+.bp-mark .bp-wing-l,
+.bp-mark .bp-wing-r,
+.bp-wing {
+  transform-box: fill-box;
+  animation: bp-flap 1.8s ease-in-out infinite alternate;
+}
+.bp-mark .bp-wing-r { animation-delay: -0.15s; }
+.bp-loader-title,
+.bp-loader-sub { animation: bp-rise 0.9s var(--ease-out-expo) both; }
+.bp-loader-sub { animation-delay: 0.15s; }
+.bp-loader-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  animation: bp-shimmer 1.6s ease-in-out infinite;
+}
+
+.butterfly-svg-fallback .bp-wing-l { animation: bp-flap 1.8s ease-in-out infinite alternate; }
+.butterfly-svg-fallback .bp-wing-r { animation: bp-flap 1.8s ease-in-out infinite alternate; }
+
+@keyframes bp-float {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(0, -24px, 0) scale(1.08); }
+}
+@keyframes bp-breathe {
+  0%, 100% { transform: scale(0.96); opacity: 0.9; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+@keyframes bp-flap {
+  0% { transform: scaleX(0.86) rotate(-4deg); }
+  100% { transform: scaleX(1) rotate(4deg); }
+}
+@keyframes bp-rise {
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
-@keyframes typingDot {
-  0%, 100% { opacity: 0.3; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(-4px); }
+@keyframes bp-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(-10px); }
-}
-
-@keyframes scrollDot {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(10px); }
-}
+/* Existing keyframes kept for cart, chat and scroll hint */
+@keyframes flutter { 0% { transform: rotate(-10deg) scale(1); } 100% { transform: rotate(10deg) scale(1.08); } }
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
+@keyframes scrollDot { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+@keyframes typingDot { 0%,100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: rgba(30,32,50,0.5); }
-::-webkit-scrollbar-thumb { background: rgba(108,99,255,0.5); border-radius: 3px; }
-
+::-webkit-scrollbar-track { background: rgba(30, 32, 50, 0.5); }
+::-webkit-scrollbar-thumb { background: rgba(108, 99, 255, 0.5); border-radius: 3px; }
 input::placeholder { color: #4a5a7a; }
+
+.bp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion: stop all ambient CSS animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

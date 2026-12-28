@@ -56,23 +56,29 @@ model Session {
 }
 
 model Product {
-  id          String   @id @default(cuid())
-  name        String
-  description String   @db.Text
-  category    Category
-  price       Float
-  oldPrice    Float?
-  badge       String?
-  imageUrl    String
-  modelUrl    String?
-  rating      Float    @default(0)
-  reviewCount Int      @default(0)
-  soldCount   Int      @default(0)
-  inStock     Boolean  @default(true)
-  featured    Boolean  @default(false)
-  flashDeal   Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id              String      @id @default(cuid())
+  name            String
+  description     String      @db.Text
+  category        Category
+  price           Float
+  oldPrice        Float?
+  badge           String?
+  imageUrl        String
+  modelUrl        String?
+  rating          Float       @default(0)
+  reviewCount     Int         @default(0)
+  soldCount       Int         @default(0)
+  inStock         Boolean     @default(true)
+  featured        Boolean     @default(false)
+  flashDeal       Boolean     @default(false)
+  culturalOrigin  String?
+  occasion        Occasion?
+  fabricNote      String?
+  careNote        String?
+  customTailoring Boolean     @default(false)
+  sizeSystem      SizeSystem  @default(UK)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
 
   variants   ProductVariant[]
   orderItems OrderItem[]
@@ -153,6 +159,32 @@ enum Category {
   WINTER
   EVENING
   CASUAL
+  ANKARA
+  ASO_OKE
+  AGBADA
+  KAFTAN
+  DASHIKI
+  ADIRE
+  BUBA_IRO
+  ISI_AGU
+  SENATOR
+  HEADWRAP
+  MODERN_AFRO
+}
+
+enum Occasion {
+  WEDDING
+  OWAMBE
+  CHURCH
+  CORPORATE
+  CASUAL
+  FESTIVE
+}
+
+enum SizeSystem {
+  UK
+  US
+  NIGERIAN
 }
 
 enum OrderStatus {
