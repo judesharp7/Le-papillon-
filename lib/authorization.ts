@@ -33,7 +33,7 @@ export async function getAuthenticatedUser(): Promise<AuthenticatedUser | null> 
  * Used to gate privileged API mutations; never trusts client-supplied roles.
  */
 export async function isAdminRequest(): Promise<boolean> {
-  if (getAdminSession()) return true
+  if (await getAdminSession()) return true
   const user = await getAuthenticatedUser()
   return user?.role === 'ADMIN'
 }

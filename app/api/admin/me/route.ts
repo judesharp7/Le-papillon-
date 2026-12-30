@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 
 export async function GET() {
   return NextResponse.json({
-    authenticated: getAdminSession(),
+    authenticated: await getAdminSession(),
     configured: isAdminConfigured(),
   })
 }

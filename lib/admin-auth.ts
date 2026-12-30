@@ -84,12 +84,14 @@ export function verifySessionToken(token: string | undefined): boolean {
 }
 
 /** Reads and verifies the owner session cookie from a Server Component or Route Handler. */
-export function getAdminSession(): boolean {
-  return verifySessionToken(cookies().get(ADMIN_COOKIE)?.value)
+export async function getAdminSession(): Promise<boolean> {
+  const jar = await cookies()
+  return verifySessionToken(jar.get(ADMIN_COOKIE)?.value)
 }
 
-export function setAdminSessionCookie(): void {
-  cookies().set(ADMIN_COOKIE, createSessionToken(), {
+export async function setAdminSessionCookie(): Promise<void> {
+  const jar = await cookies()
+  jar.set(ADMIN_COOKIE, createSessionToken(), {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
@@ -98,8 +100,9 @@ export function setAdminSessionCookie(): void {
   })
 }
 
-export function clearAdminSessionCookie(): void {
-  cookies().set(ADMIN_COOKIE, '', {
+export async function clearAdminSessionCookie(): Promise<void> {
+  const jar = await cookies()
+  jar.set(ADMIN_COOKIE, '', {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',

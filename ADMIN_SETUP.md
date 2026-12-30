@@ -44,7 +44,10 @@ Redeploy after adding variables (or push any commit to `main`).
 
 ## 3. Enable live traffic, orders and gross profit
 
-With `DATABASE_URL` set, apply the schema and seed the Nigerian catalogue:
+Live Postgres is provisioned through the Neon Vercel Marketplace integration
+(`le-papillon-db`, connected to `le-papillion-ng`). `DATABASE_URL` uses the
+non-pooling endpoint for Prisma compatibility. The schema has been pushed and the
+Nigerian catalogue seeded; to reapply manually:
 
 ```bash
 npm run db:push && npm run db:seed

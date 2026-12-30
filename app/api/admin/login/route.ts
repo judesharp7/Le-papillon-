@@ -55,6 +55,6 @@ export async function POST(req: Request) {
   }
 
   resetLoginAttempts(key)
-  setAdminSessionCookie()
+  await setAdminSessionCookie()
   return NextResponse.json({ authenticated: true }, { status: 200 })
 }

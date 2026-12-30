@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, counted: false })
   }
 
-  const jar = cookies()
+  const jar = await cookies()
   let visitorId = jar.get(VISITOR_COOKIE)?.value
   const isNew = !visitorId
   if (!visitorId) visitorId = randomUUID()

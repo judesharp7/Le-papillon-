@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from 'next/server'
  * - Prevent caching / indexing of the private owner dashboard and its APIs.
  * Cryptographic session verification remains in the route handlers and Server Component.
  */
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
   const res = NextResponse.next()
 

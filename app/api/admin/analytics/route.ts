@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 const RANGES: RangeKey[] = ['7d', '30d', '90d', 'all']
 
 export async function GET(req: Request) {
-  if (!getAdminSession()) {
+  if (!(await getAdminSession())) {
     return NextResponse.json({ error: 'Owner authentication required.' }, { status: 401 })
   }
 
