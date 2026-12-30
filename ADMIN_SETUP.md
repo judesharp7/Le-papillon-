@@ -11,6 +11,13 @@ Security model:
 - Login is throttled (8 attempts / 15 minutes per IP).
 - `/api/admin/analytics` returns `401` without a valid owner session.
 - `/admin` is a server component that renders the login screen until the cookie verifies.
+- `middleware.ts` blocks cross-origin state-changing API requests and marks `/admin` responses
+  `no-store` / `noindex`; `next.config.js` sets CSP and other security headers on all routes.
+- `POST /api/products` requires the verified owner session or a NextAuth `ADMIN` role;
+  `GET /api/orders` requires authentication and scopes results to the signed-in customer
+  (or the owner); order prices are always recomputed from the database.
+- Contact links (`NEXT_PUBLIC_WHATSAPP`, `NEXT_PUBLIC_EMAIL`) are read from environment
+  variables only; no personal contact details are hardcoded as fallbacks.
 
 ## 1. Generate your password hash
 

@@ -469,10 +469,13 @@ export const PRODUCTS: CatalogProduct[] = [
 
 export const FLASH_DEALS: CatalogProduct[] = PRODUCTS.filter((_, i) => i < 4);
 
-export const generateRef = (): string =>
-  "LP-" +
-  Math.random().toString(36).substring(2, 6).toUpperCase() +
-  "-" +
-  Date.now().toString().slice(-4);
+export const generateRef = (): string => {
+  const bytes = new Uint8Array(4);
+  globalThis.crypto.getRandomValues(bytes);
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0"))
+    .join("")
+    .toUpperCase();
+  return `LP-${hex.slice(0, 4)}-${hex.slice(4)}`;
+};
 
 export const formatPrice = (p: number): string => `₦${Number(p).toLocaleString()}`;

@@ -6,7 +6,7 @@ import { FABRICS, generateRef } from '@/lib/catalog'
 import { EASE_OUT_EXPO, MICRO_TRANSITION } from '@/lib/motion'
 import { MagneticButton } from '@/components/motion/MagneticButton'
 
-const WHATSAPP = '2349133194677'
+const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP || '').replace(/\D/g, '')
 const COLOURS = ['#6c63ff', '#48c6ef', '#ff6b9d', '#1a1a2e', '#d4af37', '#8b4513', '#0d5c63', '#f5e6d3']
 
 const MEASUREMENT_FIELDS = [
@@ -47,7 +47,9 @@ export function MadeToMeasureModal({
     .filter(Boolean)
     .join('\n')
 
-  const whatsappHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(summary)}`
+  const whatsappHref = WHATSAPP
+    ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(summary)}`
+    : ''
 
   const reset = () => {
     setStep(1)
@@ -224,7 +226,7 @@ export function MadeToMeasureModal({
                   </div>
                   <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'space-between', marginTop: '1.5rem', flexWrap: 'wrap' }}>
                     <button onClick={() => setStep(2)} className="lp-chip lp-micro">← Back</button>
-                    <a
+                    {whatsappHref && <a
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -236,7 +238,7 @@ export function MadeToMeasureModal({
                       }}
                     >
                       Send to WhatsApp · {reference} →
-                    </a>
+                    </a>}
                   </div>
                 </motion.div>
               )}

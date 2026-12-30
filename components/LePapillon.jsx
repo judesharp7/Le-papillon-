@@ -14,8 +14,8 @@ import { MagneticButton } from '@/components/motion/MagneticButton'
 import { RevealItem, RevealSection } from '@/components/motion/RevealSection'
 import { TiltCard } from '@/components/motion/TiltCard'
 
-const WHATSAPP = '2349133194677'
-const EMAIL = 'aniuchennajude@gmail.com'
+const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP || '').replace(/\D/g, '')
+const EMAIL = (process.env.NEXT_PUBLIC_EMAIL || '').trim()
 
 // ─── FLASH DEALS ───────────────────────────────────────────────────────────────
 const FlashDeals = ({ onAddToCart }) => {
@@ -258,11 +258,11 @@ const OrderSuccess = ({ order, onClose }) => (
         <div style={{ fontFamily: 'monospace', fontSize: '1.5rem', fontWeight: 700, color: '#48c6ef' }}>{order.ref}</div>
       </div>
       <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center' }}>
-        <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi! I just placed an order on Le Papillon 🦋\nReference: ${order.ref}\nAmount: ${formatPrice(order.total)}\nName: ${order.form.name}\n\nPlease confirm my order and delivery details.`)}`}
+        {WHATSAPP && <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi! I just placed an order on Le Papillon 🦋\nReference: ${order.ref}\nAmount: ${formatPrice(order.total)}\nName: ${order.form.name}\n\nPlease confirm my order and delivery details.`)}`}
           target="_blank" rel="noopener noreferrer" className="lp-micro" style={{
             background: '#25D366', color: '#fff', borderRadius: 24, padding: '0.8rem 1.5rem',
             fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem',
-          }}>WhatsApp Us</a>
+          }}>WhatsApp Us</a>}
         <button onClick={onClose} className="lp-micro" style={{ background: 'linear-gradient(90deg,#6c63ff,#48c6ef)', color: '#fff', border: 'none', borderRadius: 24, padding: '0.8rem 1.5rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>Continue Shopping</button>
       </div>
     </div>
@@ -333,10 +333,10 @@ const ChatWidget = ({ orderRef }) => {
             <div ref={endRef} />
           </div>
           <div style={{ borderTop: '1px solid rgba(108,99,255,0.15)', padding: '0.75rem 1rem', display: 'flex', gap: '0.5rem' }}>
-            <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(whatsappMsg)}`} target="_blank" rel="noopener noreferrer"
-              style={{ flex: 1, background: '#25D366', color: '#fff', borderRadius: 12, padding: '0.5rem', fontSize: '0.75rem', fontWeight: 700, textDecoration: 'none', textAlign: 'center' }}>WhatsApp</a>
-            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(`Le Papillon Order Enquiry - Ref: ${orderRef || 'New Customer'}`)}`}
-              style={{ flex: 1, background: 'rgba(108,99,255,0.2)', color: 'var(--text)', border: '1px solid rgba(108,99,255,0.3)', borderRadius: 12, padding: '0.5rem', fontSize: '0.75rem', fontWeight: 700, textDecoration: 'none', textAlign: 'center' }}>Email</a>
+            {WHATSAPP && <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(whatsappMsg)}`} target="_blank" rel="noopener noreferrer"
+              style={{ flex: 1, background: '#25D366', color: '#fff', borderRadius: 12, padding: '0.5rem', fontSize: '0.75rem', fontWeight: 700, textDecoration: 'none', textAlign: 'center' }}>WhatsApp</a>}
+            {EMAIL && <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(`Le Papillon Order Enquiry - Ref: ${orderRef || 'New Customer'}`)}`}
+              style={{ flex: 1, background: 'rgba(108,99,255,0.2)', color: 'var(--text)', border: '1px solid rgba(108,99,255,0.3)', borderRadius: 12, padding: '0.5rem', fontSize: '0.75rem', fontWeight: 700, textDecoration: 'none', textAlign: 'center' }}>Email</a>}
           </div>
           <div style={{ padding: '0 1rem 1rem', display: 'flex', gap: '0.5rem' }}>
             <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
@@ -426,8 +426,8 @@ const Footer = () => (
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div style={{ color: 'var(--text-subtle)', fontSize: '0.85rem' }}>© 2026 Le Papillon. All rights reserved.</div>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-          <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer" style={{ color: '#25D366', fontSize: '1.25rem', textDecoration: 'none' }}>WhatsApp</a>
-          <a href={`mailto:${EMAIL}`} style={{ color: '#48c6ef', fontSize: '0.88rem', textDecoration: 'none' }}>{EMAIL}</a>
+          {WHATSAPP && <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer" style={{ color: '#25D366', fontSize: '1.25rem', textDecoration: 'none' }}>WhatsApp</a>}
+          {EMAIL && <a href={`mailto:${EMAIL}`} style={{ color: '#48c6ef', fontSize: '0.88rem', textDecoration: 'none' }}>{EMAIL}</a>}
         </div>
       </div>
     </div>
